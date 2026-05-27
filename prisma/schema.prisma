@@ -1,0 +1,79 @@
+// This is your Prisma schema file
+// Candidate/Employer registration schema for Job Portal
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+enum Role {
+  CANDIDATE // Candidate (Applicant)
+  EMPLOYER  // Employer
+  ADMIN     // Admin (future expansion)
+}
+
+enum AccountStatus {
+  ACTIVE
+  INACTIVE
+  SUSPENDED
+}
+
+model User {
+  id             String        @id @default(uuid())
+  name           String        @db.VarChar(150)
+  userName       String?       @db.VarChar(100) @unique
+  email          String        @unique @db.VarChar(255)
+  password       String
+  role           Role          @default(CANDIDATE)
+  status         AccountStatus @default(ACTIVE)
+  emailVerified  Boolean       @default(false)
+  avatar         String?       @db.Text
+  lastLoginAt    DateTime?
+  createdAt      DateTime      @default(now())
+  updatedAt      DateTime      @updatedAt @default(now())
+
+  // Relations
+  verificationTokens  VerificationToken[]  @relation("UserVerificationTokens")
+  passwordResetTokens PasswordResetToken[] @relation("UserPasswordResetTokens")
+
+  @@index([email])
+  @@index([role])
+  @@index([status])
+  @@map("users")
+}
+
+model VerificationToken {
+  id        String   @id @default(uuid())
+  email     String
+  token     String   @unique
+  otp       String?  // 6-digit OTP for email verification
+  expiresAt DateTime
+  used      Boolean  @default(false)
+  createdAt DateTime @default(now())
+  userId    String?
+  user      User?    @relation("UserVerificationTokens", fields: [userId], references: [id], onDelete: SetNull)
+
+  @@index([email])
+  @@index([token])
+  @@index([otp])
+  @@map("verification_tokens")
+}
+
+model PasswordResetToken {
+  id        String   @id @default(uuid())
+  email     String
+  token     String   @unique
+  otp       String?  // Optional: if you want OTP for password reset
+  expiresAt DateTime
+  used      Boolean  @default(false)
+  createdAt DateTime @default(now())
+  userId    String?
+  user      User?    @relation("UserPasswordResetTokens", fields: [userId], references: [id], onDelete: SetNull)
+
+  @@index([email])
+  @@index([token])
+  @@map("password_reset_tokens")
+}

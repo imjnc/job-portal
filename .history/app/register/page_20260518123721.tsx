@@ -1,0 +1,68 @@
+'use client'
+
+import React, { useState } from 'react'
+import { Input } from "@/components/ui/input"
+import {
+    Select,
+    SelectContent,
+    SelectGroup,
+    SelectItem,
+    SelectTrigger,
+    SelectValue,
+} from "@/components/ui/select"
+import { BriefcaseBusiness } from 'lucide-react';
+
+interface RegistrationFormData {
+    name: string;
+    userName: string;
+    email: string;
+    password: string;
+    confirmPassword: string;
+    role: 'applicant' | 'employer';
+}
+
+const Registration: React.FC = () => {
+
+    const [formData, setFormData] = useState<RegistrationFormData>({
+        name: '',
+        userName: '',
+        email: '',
+        password: '',
+        confirmPassword: '',
+        role: 'applicant',
+    });
+
+    return (
+        <>
+            <div>
+                <div className='flex items-center gap-2'>
+                    <BriefcaseBusiness className='size-8 text-primary' strokeWidth={1.5} />
+                    <span className='text-xl font-semibold font-inter'>Jobpilot</span>
+                </div>
+
+                <form action="">
+                    <div>
+                        <Input type='text' placeholder='Username' />
+                    </div>
+                    <div>
+                        <Select>
+                            <SelectTrigger className="w-[180px]">
+                                <SelectValue placeholder="Theme" />
+                            </SelectTrigger>
+                            <SelectContent>
+                                <SelectGroup>
+                                    <SelectItem value="light">Light</SelectItem>
+                                    <SelectItem value="dark">Dark</SelectItem>
+                                    <SelectItem value="system">System</SelectItem>
+                                </SelectGroup>
+                            </SelectContent>
+                        </Select>
+                    </div>
+                </form>
+            </div>
+
+        </>
+    )
+}
+
+export default Registration;

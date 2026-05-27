@@ -1,0 +1,67 @@
+'use client'
+
+import React, { useState } from 'react'
+import { Input } from "@/components/ui/input"
+import Logo from '@/components/ui/Logo';
+import ButtonBlue from '@/components/ui/ButtonBlue';
+import H1 from '@/components/ui/H1';
+import { ArrowRight, Eye, EyeOff } from 'lucide-react';
+
+interface EmailVerificationFormData {
+    password: string;
+    confirmPassword: string;
+}
+
+const EmailVerification: React.FC = () => {
+    const [formData, setFormData] = useState<EmailVerificationFormData>({
+        password: '',
+        confirmPassword: '',
+    })
+    const [showPassword, setShowPassword] = useState(false);
+    const [showConfirmPassword, setShowConfirmPassword] = useState(false);
+
+    return (
+        <div className='grid  min-h-screen bg-gray-50 font-inter'>
+            <div className="flex flex-col p-8 w-full">
+                {/* Navbar-style Logo */}
+                <Logo className='justify-center' />
+
+                {/* Centered Form Area */}
+                <div className="flex-1 flex items-center justify-center">
+                    <div className='w-full md:w-1/2 lg:w-1/3 space-y-8'>
+                        <div className="space-y-3 text-center">
+                            <H1>Email Verification</H1>
+                            <p className="text-muted-foreground leading-relaxed ">
+                                We've sent a verification code to <span className='font-semibold text-black'>emailaddress@gmail.com</span> your email address.
+                            </p>
+                        </div>
+
+                        <form className="space-y-6">
+
+                            <div className="relative">
+                                <Input
+                                    type='number'
+                                    placeholder='Confirm Password'
+                                    className="h-12 rounded-xl pr-10"
+                                    value={formData.confirmPassword}
+                                    onChange={(e) => setFormData({ ...formData, confirmPassword: e.target.value })}
+                                />
+                                <button
+                                    type="button"
+                                    onClick={() => setShowConfirmPassword(!showConfirmPassword)}
+                                    className="absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 hover:text-gray-600 focus:outline-none"
+                                >
+                                    {showConfirmPassword ? <EyeOff size={20} /> : <Eye size={20} />}
+                                </button>
+                            </div>
+
+                            <ButtonBlue>Reset Password <ArrowRight size={20} /> </ButtonBlue>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    )
+}
+
+export default EmailVerification;

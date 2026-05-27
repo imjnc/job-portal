@@ -1,0 +1,24 @@
+import { Button } from "./button";
+import ButtonBlue from "./ButtonBlue";
+import CountrySelect from "./CountrySelect";
+import Logo from "./Logo";
+
+const Navbar2 = () => {
+    return (
+        <>
+            <div className="flex justify-between  border ">
+
+                <Logo className="font-medium" />
+                <div className="flex gap-2">
+                    <CountrySelect />
+                    <input type="text" placeholder="Search" className="border border-gray-300 rounded-md px-2 py-1" />
+                    <Button className="bg-white text-blue-800 border ">Sign Up</Button>
+                    <ButtonBlue>Post A Jobs</ButtonBlue>
+                </div>
+            </div>
+
+        </>
+    )
+}
+
+export default Navbar2;
